@@ -1,0 +1,38 @@
+<div class="container">
+  <h1>רשימת משימות</h1>
+
+  <!-- טופס הוספת משימה -->
+  <div class="add-form">
+    <input
+      type="text"
+      [(ngModel)]="newTitle"  
+      (ngModelChange)="errorMessage = ''"
+      placeholder="משימה חדשה..."
+      (keyup.enter)="addTodo()"
+    />
+    <button (click)="addTodo()">הוסף</button> 
+  </div>
+
+  <div class="error" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <ul>
+    <li *ngFor="let todo of todos" [class.completed]="todo.isCompleted">
+      
+      <input
+        type="checkbox"
+        [checked]="todo.isCompleted"
+        (change)="toggleComplete(todo)"
+      />
+      
+      <span>{{ todo.title }}</span> 
+      
+      <button (click)="deleteTodo(todo.id)">מחק</button> 
+      
+    </li>
+  </ul>
+
+  <p *ngIf="todos.length === 0">אין משימות עדיין</p>
+
+</div>
